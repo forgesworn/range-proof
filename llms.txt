@@ -2,6 +2,8 @@
 
 > Zero-knowledge range proofs on secp256k1: prove a value lies within a range without revealing it, built on Pedersen commitments and @noble/curves.
 
+Needs: Node.js 20.19+ or a browser. No network, no money, no account, no Nostr, no Lightning.
+
 ## ForgeSworn ecosystem
 
 - [ForgeSworn library guide](https://forgesworn.dev/llms.txt): Find related libraries, tools and integration guides by task and runtime.

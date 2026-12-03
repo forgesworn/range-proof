@@ -8,6 +8,8 @@
 
 Pedersen commitment range proofs on secp256k1.
 
+**Needs:** Node.js 20.19+ or a browser. No network, no money, no account, no Nostr, no Lightning.
+
 **Prove a value is within a range without revealing it.**
 
 ## Use cases
