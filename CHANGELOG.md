@@ -1,3 +1,11 @@
+## 2.0.6 (2026-12-16)
+
+### Bug Fixes
+
+- refresh vite and source-map-js in pnpm-lock.yaml (#41) (deps)
+
+
+
 ## 2.0.5 (2026-10-18)
 
 ### Bug Fixes
