@@ -78,6 +78,22 @@ Tests use Vitest, in `tests/range-proof.test.ts`. Run with `npm test`. When addi
 - Rejection of tampered proofs (mutated commitments, swapped fields)
 - Context binding tests (proof with context X must not verify under context Y)
 
+### Deterministic randomness and golden vectors
+
+`src/rng.ts` holds the only source of randomness. Production draws from the
+platform CSPRNG; `@forgesworn/range-proof/testing` exposes
+`setRandomBytesSource()` so tests can install a fixed stream and reproduce
+proofs byte for byte. That subpath is test-only and must never be imported by
+shipping code: a fixed stream destroys unlinkability for the prover.
+
+`node scripts/generate-vectors.mjs` (after `npm run build`) writes
+`vectors/range-proof-v1.json` and a matching `vectors/range-proof-v1.rs`. The
+native implementation must reproduce every case byte for byte and reject every
+entry in `TAMPERED`. The stream definition is
+`sha256(utf8('rp-vector-v1') || utf8(seed) || u32be(i))`. Regenerate and commit
+both files whenever proof construction changes; a parity failure there is a
+breaking change for existing proofs, not a test to relax.
+
 ## Verifying a Change
 
 Run `npm run typecheck`, `npm test` and `npm run build` before committing; all three gate CI and the anvil release. For changes touching `range-proof.ts` or `utils.ts`, check the Crypto Safety Rules above before merging.
