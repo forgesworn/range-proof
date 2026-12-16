@@ -1,3 +1,11 @@
+## 2.1.0 (2026-12-16)
+
+### Features
+
+- deterministic randomness hook and golden vectors for parity testing
+
+
+
 ## 2.0.6 (2026-12-16)
 
 ### Bug Fixes
