@@ -4,6 +4,7 @@ import { secp256k1 } from '@noble/curves/secp256k1.js';
 import { sha256 } from '@noble/hashes/sha2.js';
 import { bytesToHex, hexToBytes, utf8ToBytes, concatBytes } from '@noble/hashes/utils.js';
 import { ValidationError, CryptoError } from './errors.js';
+import { randomBytes } from './rng.js';
 
 export const Point = secp256k1.Point;
 export const N = secp256k1.Point.Fn.ORDER;
@@ -31,7 +32,7 @@ export function mod(a: bigint, m: bigint = N): bigint {
 export function randomScalar(): bigint {
   let s: bigint;
   do {
-    const bytes = secp256k1.utils.randomSecretKey();
+    const bytes = randomBytes();
     s = mod(BigInt('0x' + bytesToHex(bytes)));
   } while (s === 0n);
   return s;
